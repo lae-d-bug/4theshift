@@ -1,0 +1,28 @@
+baseURL = 'https://lae-d-bug.github.io/4theshift/'
+languageCode = 'en-gb'
+title = '4TheShift'
+theme = 'shift'
+
+[params]
+  handle = '@4THESHIFT'
+  slogan = 'FOR THE ONES ON THE GROUND'
+  description = '4THESHIFT is an independent media outlet covering the stories that matter to those on the ground. We report current affairs through protest and politics, and we expose corruption by the richest in society. Our journalism goes to the people living the story: perspectives from all walks of life, not just the chessboard corridors of power. We watch the consensus shift and we want to know why and how. The world needs to shift. If you want that change, support us.'
+
+[menus]
+  [[menus.main]]
+    name = 'Articles'
+    pageRef = '/'
+    weight = 1
+  [[menus.main]]
+    name = 'Support'
+    pageRef = 'support'
+    weight = 2
+  [[menus.main]]
+    name = 'About'
+    pageRef = 'about'
+    weight = 3
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
