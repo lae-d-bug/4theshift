@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="stories">
+  <h2 class="section-label">{{ .Title }}</h2>
+  <div class="story-grid">
+    {{ range .Pages }}
+      <a class="story-card" href="{{ .RelPermalink }}">
+        <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
+        <h3 class="story-title">{{ .Title }}</h3>
+        {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

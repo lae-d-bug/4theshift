@@ -1,0 +1,61 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="stamp hero-stamp" aria-hidden="true">ANTI-ESTABLISHMENT</div>
+  <h1 class="hero-title">{{ site.Params.slogan }}</h1>
+  <p class="hero-sub">{{ site.Params.description }}</p>
+  <div class="hero-actions">
+    <a class="btn btn-solid" href="#stories">Read the articles</a>
+    <a class="btn btn-ghost" href="{{ relref . "support" }}">Support us</a>
+  </div>
+</section>
+
+<section class="pillars" aria-label="What we cover">
+  <span>CURRENT AFFAIRS</span><i>●</i>
+  <span>CULTURE</span><i>●</i>
+  <span>COMMUNITY</span>
+</section>
+
+{{ $posts := where site.RegularPages "Type" "posts" }}
+<section class="stories" id="stories">
+  <h2 class="section-label">LATEST ARTICLES</h2>
+  <div class="story-grid">
+    {{ if $posts }}
+      {{ range $posts | first 1 }}
+        <a class="story-card story-lead" href="{{ .RelPermalink }}">
+          {{ with .Params.image }}
+            <div class="story-image"><img src="{{ . }}" alt="{{ $.Title }}"></div>
+          {{ end }}
+          <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
+          <h3 class="story-title">{{ .Title }}</h3>
+          {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
+        </a>
+      {{ end }}
+      {{ range $posts | after 1 }}
+        <a class="story-card" href="{{ .RelPermalink }}">
+          {{ with .Params.image }}
+            <div class="story-image"><img src="{{ . }}" alt="{{ $.Title }}"></div>
+          {{ end }}
+          <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
+          <h3 class="story-title">{{ .Title }}</h3>
+          {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
+        </a>
+      {{ end }}
+    {{ else }}
+      <p class="story-empty">First story drops soon. Watch this space.</p>
+    {{ end }}
+  </div>
+</section>
+
+<section class="support-panel">
+  <div class="support-inner">
+    <div class="stamp" aria-hidden="true">JOIN THE MOVEMENT</div>
+    <h2 class="support-title">IF YOU WANT THAT CHANGE, SUPPORT US</h2>
+    <p class="support-text">Independent. Public funded. Every pound goes to reporting from the ground.</p>
+    <a class="btn btn-solid" href="{{ relref . "support" }}">Support 4THESHIFT</a>
+  </div>
+</section>
+
+<section class="social-strip">
+  <a class="social-link" href="https://www.instagram.com/4theshift" rel="me">Instagram — {{ site.Params.handle }}</a>
+</section>
+{{ end }}

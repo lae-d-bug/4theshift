@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="stories">
+  <h2 class="section-label">{{ .Title }}</h2>
+  <div class="story-grid">
+    {{ range where site.RegularPages ".Params.categories" "intersect" (slice .Title) }}
+      <a class="story-card" href="{{ .RelPermalink }}">
+        {{ with .Params.image }}
+          <div class="story-image"><img src="{{ . }}" alt="{{ $.Title }}"></div>
+        {{ end }}
+        <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
+        <h3 class="story-title">{{ .Title }}</h3>
+        {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
+      </a>
+    {{ else }}
+      <p class="story-empty">Nothing filed here yet.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

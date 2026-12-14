@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="post">
+  {{ if and (.Date) (ne .Date.Year 1) }}<p class="story-date">{{ .Date.Format "02/01/06" }}</p>{{ end }}
+  <h1 class="post-title">{{ .Title }}</h1>
+  {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
+  <div class="post-body">
+    {{ .Content }}
+  </div>
+  {{ if .Params.show_byline }}<p class="byline">FILED BY {{ site.Params.handle }}</p>{{ end }}
+</article>
+{{ end }}

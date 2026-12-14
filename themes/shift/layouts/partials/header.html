@@ -1,0 +1,16 @@
+<header class="site-header">
+  <a class="logo" href="{{ site.BaseURL }}" aria-label="{{ site.Title }} home">
+    <img class="logo-img" src="/images/logo.png" alt="{{ site.Title }}">
+  </a>
+  <nav class="nav">
+    {{ range site.Menus.main }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+    {{ end }}
+  </nav>
+</header>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;</span>
+    <span>ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;</span>
+  </div>
+</div>
