@@ -385,3 +385,6 @@ a { color: var(--pink); }
 .story-image img { height: 320px; object-fit: cover; }
 .story-lead .story-image img { height: 440px; }
 .article-cover { max-height: 640px; object-fit: cover; }
+/* Bigger section label, meta above photo */
+.section-label { font-size: 34px; padding: 10px 24px; }
+.story-meta { margin-bottom: 12px; }
