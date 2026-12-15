@@ -393,7 +393,8 @@ a { color: var(--pink); }
 .story-lead .story-image img { height: 320px; object-fit: cover; }
 .article-cover { max-height: 420px; object-fit: cover; }
 /* Stack social links */
-.social-strip { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.social-strip { display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px; padding: 32px 60px 8px; }
+.social-strip .social-link { flex: 1; text-align: center; padding: 16px 10px; }
 /* ============ On the ground map ============ */
 .map-page { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
 .map-sub { color: #c9c9c9; margin: 12px 0 10px; }
@@ -440,6 +441,8 @@ a { color: var(--pink); }
   .nav { display: none; flex-direction: column; align-items: center; gap: 16px; flex-basis: 100%; }
   .fts-menu-toggle:checked ~ .nav { display: flex; }
   .nav a { margin-left: 0; font-size: 15px; letter-spacing: 1px; }
+  .social-strip { flex-direction: column; padding: 32px 40px 8px; }
+  .social-strip .social-link { width: 100%; box-sizing: border-box; }
 }
 
 /* ============ contact form ============ */
