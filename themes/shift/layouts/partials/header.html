@@ -2,6 +2,8 @@
   <a class="logo" href="{{ site.BaseURL }}" aria-label="{{ site.Title }} home">
     <img class="logo-img" src="{{ site.BaseURL }}images/logo.png" alt="{{ site.Title }}">
   </a>
+  <input type="checkbox" id="fts-menu-toggle" class="fts-menu-toggle" aria-label="Show menu">
+  <label for="fts-menu-toggle" class="fts-menu-btn">MENU</label>
   <nav class="nav">
     {{ range site.Menus.main }}
       <a href="{{ .URL }}">{{ .Name }}</a>
