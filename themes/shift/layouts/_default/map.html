@@ -1,0 +1,72 @@
+{{ define "main" }}
+<section class="map-page">
+  <h2 class="section-label">{{ .Title }}</h2>
+  <p class="map-sub">{{ .Description }}</p>
+  <div class="map-checked">UPDATED WEEKLY &bull; CHECKED 15/12/26</div>
+
+  <div id="shift-map"></div>
+
+  <div class="map-legend">
+    <span><i class="dot dot-pink"></i>event on</span>
+    <span><i class="dot dot-grey"></i>checked, nothing on</span>
+  </div>
+
+  <p class="map-note">Every pin is checked against the organiser's own page before it goes up. If a date moves, the pin moves. We signpost, we don't organise, and we never handle money for campaigns. Drag the map and zoom in for street level.</p>
+</section>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var shiftMap = L.map('shift-map', { scrollWheelZoom: false }).setView([54.5, -3.2], 5);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+  subdomains: 'abcd',
+  maxZoom: 19
+}).addTo(shiftMap);
+
+/* ================= ADD NEW PINS BETWEEN THESE LINES =================
+   Copy one block, change the details, paste it above or below the others.
+   Keep the commas and the brackets. Delete a whole block to remove a pin.
+
+   lat / lng  : the spot on the map. Get it from openstreetmap.org:
+                right-click the exact spot, choose "Copy coordinates",
+                paste the first number in lat and the second in lng.
+   title      : name of the event
+   date       : DD/MM/YY
+   time       : time, or "" if there isn't one
+   detail     : one line about it
+   source     : where you checked it (findaprotest.info, Time Out, etc.)
+   checked    : the date YOU checked it, DD/MM/YY
+   lae        : true = shows "LAE WILL BE AT THIS ONE", false = doesn't
+   nothing    : true = grey pin (checked, nothing on), leave out = pink pin
+===================================================================== */
+var PINS = [
+  { lat: 51.5070, lng: -0.1280, title: "Palestine Deep Dive", date: "15/12/26", time: "6PM", detail: "Evening event, central London.", source: "findaprotest.info", checked: "15/12/26", lae: false },
+  { lat: 51.4995, lng: -0.1248, title: "Christian Climate Action silent vigil", date: "16/12/26", time: "11AM", detail: "Silent vigil at Parliament.", source: "findaprotest.info", checked: "15/12/26", lae: false },
+  { lat: 51.5080, lng: -0.1281, title: "Women in Black weekly vigil", date: "16/12/26", time: "6PM to 7PM", detail: "Edith Cavell statue, St Martin's Place. Every Wednesday.", source: "findaprotest.info", checked: "15/12/26", lae: false },
+  { lat: 51.5150, lng: -0.0920, title: "RMT Tube strikes", date: "17/12/26 & 19/12/26", time: "24-hour walkouts", detail: "London Underground, two walkouts this week.", source: "Time Out", checked: "15/12/26", lae: true },
+  { lat: 51.5010, lng: -0.1250, title: "PCS civil service walkout", date: "17/12/26", time: "", detail: "Strike action across civil service departments.", source: "KioskNews", checked: "15/12/26", lae: false },
+  { lat: 51.5299, lng: -0.1277, title: "PCS British Library members strike", date: "19/12/26", time: "8AM", detail: "Picket at the British Library from 8am.", source: "Counterfire events", checked: "15/12/26", lae: false },
+  { lat: 50.8225, lng: -0.1372, title: "Brighton", date: "", time: "", detail: "Checked this week, nothing on.", source: "findaprotest.info", checked: "15/12/26", lae: false, nothing: true }
+];
+/* =================== END OF PINS — DO NOT EDIT BELOW =================== */
+
+PINS.forEach(function (p) {
+  var cls = p.nothing ? 'pin pin-grey' : 'pin';
+  var icon = L.divIcon({
+    className: '',
+    html: '<div class="' + cls + '"><span></span></div>',
+    iconSize: [22, 22],
+    iconAnchor: [11, 11]
+  });
+  var pop = '<div class="fts-pop">';
+  if (p.date) { pop += '<div class="fts-pop-date">' + p.date + (p.time ? ' &mdash; ' + p.time : '') + '</div>'; }
+  pop += '<div class="fts-pop-title">' + p.title + '</div>';
+  if (p.detail) { pop += '<div class="fts-pop-detail">' + p.detail + '</div>'; }
+  if (p.lae) { pop += '<div class="fts-pop-lae">LAE WILL BE AT THIS ONE</div>'; }
+  pop += '<div class="fts-pop-src">Checked ' + p.checked + ' via ' + p.source + '</div></div>';
+  L.marker([p.lat, p.lng], { icon: icon }).addTo(shiftMap).bindPopup(pop, { maxWidth: 320 });
+});
+</script>
+{{ end }}
