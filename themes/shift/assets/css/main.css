@@ -414,3 +414,11 @@ a { color: var(--pink); }
 .dot-pink { background: var(--pink); }
 .dot-grey { background: #555555; }
 .map-note { margin-top: 18px; font-size: 14px; color: #9a9a9a; max-width: 720px; }
+
+/* ============ mobile header ============ */
+@media (max-width: 720px) {
+  .site-header { flex-direction: column; gap: 14px; padding: 16px 16px 12px; }
+  .logo-img { height: 72px; }
+  .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
+  .nav a { margin-left: 0; font-size: 14px; letter-spacing: 1px; }
+}
