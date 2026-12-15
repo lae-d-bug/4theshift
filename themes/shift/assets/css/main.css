@@ -392,3 +392,5 @@ a { color: var(--pink); }
 .story-image img { height: 220px; object-fit: cover; }
 .story-lead .story-image img { height: 320px; object-fit: cover; }
 .article-cover { max-height: 420px; object-fit: cover; }
+/* Stack social links */
+.social-strip { display: flex; flex-direction: column; align-items: center; gap: 10px; }
