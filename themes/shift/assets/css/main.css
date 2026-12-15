@@ -430,3 +430,4 @@ a { color: var(--pink); }
 textarea.fts-input { resize: vertical; }
 .fts-error { color: var(--pink); font-weight: 700; margin-top: 14px; }
 #fts-contact .btn { margin-top: 18px; }
+.fts-done { color: var(--paper); font-weight: 700; margin-top: 14px; }
