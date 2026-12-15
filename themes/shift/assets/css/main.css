@@ -381,3 +381,7 @@ a { color: var(--pink); }
 }
 .post-cat { margin: 0 0 12px; }
 .story-cat:hover, .post-cat:hover { background: var(--pink); color: #0a0a0a; }
+/* Cap photo sizes */
+.story-image img { height: 320px; object-fit: cover; }
+.story-lead .story-image img { height: 440px; }
+.article-cover { max-height: 640px; object-fit: cover; }
