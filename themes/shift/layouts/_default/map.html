@@ -19,10 +19,13 @@
 <script>
 var shiftMap = L.map('shift-map', { scrollWheelZoom: false }).setView([54.5, -3.2], 5);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-  subdomains: 'abcd',
-  maxZoom: 19
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+  maxZoom: 16
+}).addTo(shiftMap);
+
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 16
 }).addTo(shiftMap);
 
 /* ================= ADD NEW PINS BETWEEN THESE LINES =================
@@ -45,7 +48,7 @@ var PINS = [
   { lat: 51.5070, lng: -0.1280, title: "Palestine Deep Dive", date: "15/12/26", time: "6PM", detail: "Evening event, central London.", source: "findaprotest.info", checked: "15/12/26", lae: false },
   { lat: 51.4995, lng: -0.1248, title: "Christian Climate Action silent vigil", date: "16/12/26", time: "11AM", detail: "Silent vigil at Parliament.", source: "findaprotest.info", checked: "15/12/26", lae: false },
   { lat: 51.5080, lng: -0.1281, title: "Women in Black weekly vigil", date: "16/12/26", time: "6PM to 7PM", detail: "Edith Cavell statue, St Martin's Place. Every Wednesday.", source: "findaprotest.info", checked: "15/12/26", lae: false },
-  { lat: 51.5150, lng: -0.0920, title: "RMT Tube strikes", date: "17/12/26 & 19/12/26", time: "24-hour walkouts", detail: "London Underground, two walkouts this week.", source: "Time Out", checked: "15/12/26", lae: true },
+  { lat: 51.5150, lng: -0.0920, title: "RMT Tube strikes", date: "17/12/26 & 19/12/26", time: "24-hour walkouts", detail: "London Underground, two walkouts this week.", source: "Time Out", checked: "15/12/26", lae: false },
   { lat: 51.5010, lng: -0.1250, title: "PCS civil service walkout", date: "17/12/26", time: "", detail: "Strike action across civil service departments.", source: "KioskNews", checked: "15/12/26", lae: false },
   { lat: 51.5299, lng: -0.1277, title: "PCS British Library members strike", date: "19/12/26", time: "8AM", detail: "Picket at the British Library from 8am.", source: "Counterfire events", checked: "15/12/26", lae: false },
   { lat: 50.8225, lng: -0.1372, title: "Brighton", date: "", time: "", detail: "Checked this week, nothing on.", source: "findaprotest.info", checked: "15/12/26", lae: false, nothing: true }
