@@ -358,3 +358,11 @@ a { color: var(--pink); }
   mask-size: 180px 180px;
   -webkit-mask-size: 180px 180px;
 }
+/* Article cover photo */
+.article-cover {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #2a2a2a;
+  margin: 0 0 28px;
+}
