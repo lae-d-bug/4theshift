@@ -1,14 +1,41 @@
 ---
 title: "Contact"
-description: "Story tips, feedback, or something else. Straight to our inbox."
+description: "Story tips, feedback, or something else."
 ---
 
-Every message goes straight to our inbox at fortheshift@proton.me. Pick what yours is about:
+<form id="fts-contact">
+  <label class="fts-label" for="fts-topic">What is it about?</label>
+  <select id="fts-topic" class="fts-input">
+    <option value="Story tip">Story tip</option>
+    <option value="Feedback">Feedback</option>
+    <option value="Something else">Something else</option>
+  </select>
 
-<div class="social-strip">
-  <a class="btn btn-solid" href="mailto:fortheshift@proton.me?subject=Story%20tip&body=Reply%20contact%20(email%20or%20handle):%0A%0AWhat%27s%20going%20on:%0A">Send a story tip</a>
-  <a class="btn btn-ghost" href="mailto:fortheshift@proton.me?subject=Feedback&body=Reply%20contact%20(email%20or%20handle):%0A%0AFeedback:%0A">Send feedback</a>
-  <a class="btn btn-ghost" href="mailto:fortheshift@proton.me?subject=Hello&body=Reply%20contact%20(email%20or%20handle):%0A%0AMessage:%0A">Something else</a>
-</div>
+  <label class="fts-label" for="fts-reply">Your contact (email or handle)</label>
+  <input id="fts-reply" class="fts-input" type="text" placeholder="email or @handle" />
 
-No name needed. Just include a way to reply, an email or a handle, and we'll come back to you.
+  <label class="fts-label" for="fts-msg">Your message</label>
+  <textarea id="fts-msg" class="fts-input" rows="7" placeholder="Write here"></textarea>
+
+  <p id="fts-error" class="fts-error" hidden>Add your contact and your message first.</p>
+  <button type="submit" class="btn btn-solid">Send message</button>
+</form>
+
+<script>
+(function () {
+  var form = document.getElementById('fts-contact');
+  if (!form) { return; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var topic = document.getElementById('fts-topic').value;
+    var reply = document.getElementById('fts-reply').value.trim();
+    var msg = document.getElementById('fts-msg').value.trim();
+    var err = document.getElementById('fts-error');
+    if (!reply || !msg) { err.hidden = false; return; }
+    err.hidden = true;
+    var body = 'Reply contact: ' + reply + '\n\n' + msg;
+    var href = 'mailto:fortheshift@proton.me?subject=' + encodeURIComponent(topic) + '&body=' + encodeURIComponent(body);
+    window.location.href = href;
+  });
+})();
+</script>
