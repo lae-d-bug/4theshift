@@ -24,13 +24,13 @@
       {{ range $posts | first 1 }}
         {{ $page := . }}
         <a class="story-card story-lead" href="{{ .RelPermalink }}">
-          {{ with .Params.image }}
-            <div class="story-image"><img src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $page.Title }}"></div>
-          {{ end }}
           <div class="story-meta">
             {{ with .Params.categories }}{{ $cat := index . 0 }}<span class="story-cat">{{ $cat }}</span>{{ end }}
             <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
           </div>
+          {{ with .Params.image }}
+            <div class="story-image"><img src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $page.Title }}"></div>
+          {{ end }}
           <h3 class="story-title">{{ .Title }}</h3>
           {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
         </a>
@@ -38,13 +38,13 @@
       {{ range $posts | after 1 }}
         {{ $page := . }}
         <a class="story-card" href="{{ .RelPermalink }}">
-          {{ with .Params.image }}
-            <div class="story-image"><img src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $page.Title }}"></div>
-          {{ end }}
           <div class="story-meta">
             {{ with .Params.categories }}{{ $cat := index . 0 }}<span class="story-cat">{{ $cat }}</span>{{ end }}
             <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
           </div>
+          {{ with .Params.image }}
+            <div class="story-image"><img src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $page.Title }}"></div>
+          {{ end }}
           <h3 class="story-title">{{ .Title }}</h3>
           {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
         </a>
