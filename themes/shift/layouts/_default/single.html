@@ -1,10 +1,10 @@
 {{ define "main" }}
 <article class="post">
-  {{ with .Params.categories }}{{ $cat := index . 0 }}<a class="post-cat" href="{{ printf "/%s/" (urlize $cat) | relURL }}">{{ $cat }}</a>{{ end }}
+  {{ with .Params.categories }}{{ $cat := index . 0 }}<a class="post-cat" href="{{ printf "%s/" (urlize $cat) | relURL }}">{{ $cat }}</a>{{ end }}
   {{ if and (.Date) (ne .Date.Year 1) }}<p class="story-date">{{ .Date.Format "02/01/06" }}</p>{{ end }}
   <h1 class="post-title">{{ .Title }}</h1>
   {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
-  {{ with .Params.image }}<img class="article-cover" src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
+  {{ with .Params.image }}<img class="article-cover" src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $.Title }}">{{ end }}
   <div class="post-body">
     {{ .Content }}
   </div>
