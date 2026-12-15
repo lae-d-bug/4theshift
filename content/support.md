@@ -5,34 +5,26 @@ description: "Independent. Public funded. Here is how to back the work."
 
 Every contribution goes straight into the reporting.
 
-## Supporter tiers
+## Pay as you feel
 
 <div class="tiers">
   <div class="tier">
-    <div class="tier-name">Reader</div>
-    <div class="tier-price">£3<span>/month</span></div>
-    <p>Keeps the logistics running.</p>
-    <a class="btn btn-solid tier-btn" href="#">Join</a>
+    <div class="tier-name">Monthly</div>
+    <div class="tier-price">You pick<span>/month</span></div>
+    <p>Funds the reporting month after month. Cancel anytime.</p>
+    <a class="btn btn-solid tier-btn" href="https://ko-fi.com/4theshift">Support monthly</a>
   </div>
   <div class="tier">
-    <div class="tier-name">Ground crew</div>
-    <div class="tier-price">£5<span>/month</span></div>
-    <p>Puts a reporter on the ground, wherever the story it is.</p>
-    <a class="btn btn-solid tier-btn" href="#">Join</a>
-  </div>
-  <div class="tier">
-    <div class="tier-name">Movement</div>
-    <div class="tier-price">£10<span>/month</span></div>
-    <p>Funds investigations and keeps 4THESHIFT independent.</p>
-    <a class="btn btn-solid tier-btn" href="#">Join</a>
+    <div class="tier-name">One-off</div>
+    <div class="tier-price">You pick<span>/once</span></div>
+    <p>Backs the next story, whatever it costs to get.</p>
+    <a class="btn btn-solid tier-btn" href="https://ko-fi.com/4theshift">Give once</a>
   </div>
 </div>
 
-Every tier gets the same journalism. No paywalls, ever.
+No paywalls. No tiers. No gatekeeping. Journalism free for everyone, 4EVER.
 
-## Ways to support
+## Other ways to back the work
 
-- One-off donation: [add your donation link here]
-- Share the work: [@4THESHIFT on Instagram](https://www.instagram.com/4theshift/)
-
-If you back the site and want your name listed, get in touch.
+- Share the articles: [@4THESHIFT on Instagram](https://www.instagram.com/4theshift/)
+- If you back the site and want your name listed, get in touch.
