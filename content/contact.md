@@ -17,8 +17,9 @@ description: "Story tips, feedback, or something else."
   <label class="fts-label" for="fts-msg">Your message</label>
   <textarea id="fts-msg" class="fts-input" rows="7" placeholder="Write here"></textarea>
 
-  <p id="fts-error" class="fts-error" hidden>Add your contact and your message first.</p>
-  <button type="submit" class="btn btn-solid">Send message</button>
+  <p id="fts-error" class="fts-error" hidden></p>
+  <p id="fts-done" class="fts-done" hidden>Message sent. Talk soon.</p>
+  <button type="submit" class="btn btn-solid" id="fts-send">Send message</button>
 </form>
 
 <script>
@@ -31,11 +32,39 @@ description: "Story tips, feedback, or something else."
     var reply = document.getElementById('fts-reply').value.trim();
     var msg = document.getElementById('fts-msg').value.trim();
     var err = document.getElementById('fts-error');
-    if (!reply || !msg) { err.hidden = false; return; }
+    var done = document.getElementById('fts-done');
+    var btn = document.getElementById('fts-send');
+    function showErr(text) { done.hidden = true; err.textContent = text; err.hidden = false; }
+    if (!reply || !msg) { showErr('Add your contact and your message first.'); return; }
     err.hidden = true;
-    var body = 'Reply contact: ' + reply + '\n\n' + msg;
-    var href = 'mailto:fortheshift@proton.me?subject=' + encodeURIComponent(topic) + '&body=' + encodeURIComponent(body);
-    window.location.href = href;
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    fetch('https://formsubmit.co/ajax/fortheshift@proton.me', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: topic,
+        _captcha: 'false',
+        'Reply contact': reply,
+        'Message': msg
+      })
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (data && (data.success === 'true' || data.success === true)) {
+        form.reset();
+        err.hidden = true;
+        done.hidden = false;
+        btn.disabled = false;
+        btn.textContent = 'Send message';
+      } else {
+        showErr('Something went wrong. Email us instead: fortheshift@proton.me');
+        btn.disabled = false;
+        btn.textContent = 'Send message';
+      }
+    }).catch(function () {
+      showErr('Something went wrong. Email us instead: fortheshift@proton.me');
+      btn.disabled = false;
+      btn.textContent = 'Send message';
+    });
   });
 })();
 </script>
