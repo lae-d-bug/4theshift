@@ -23,8 +23,3 @@ Every contribution goes straight into the reporting.
 </div>
 
 No paywalls. No tiers. No gatekeeping. Journalism free for everyone, 4EVER.
-
-## Other ways to back the work
-
-- Share the articles: [@4THESHIFT on Instagram](https://www.instagram.com/4theshift/)
-- If you back the site and want your name listed, get in touch.
