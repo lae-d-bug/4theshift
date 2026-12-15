@@ -11,13 +11,13 @@ Every contribution goes straight into the reporting.
   <div class="tier">
     <div class="tier-name">Reader</div>
     <div class="tier-price">£3<span>/month</span></div>
-    <p>Keeps the articles free and the site running.</p>
+    <p>Keeps the logistics running.</p>
     <a class="btn btn-solid tier-btn" href="#">Join</a>
   </div>
   <div class="tier">
     <div class="tier-name">Ground crew</div>
     <div class="tier-price">£5<span>/month</span></div>
-    <p>Puts a reporter on the ground, wherever the story is.</p>
+    <p>Puts a reporter on the ground, wherever the story it is.</p>
     <a class="btn btn-solid tier-btn" href="#">Join</a>
   </div>
   <div class="tier">
