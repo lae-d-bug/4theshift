@@ -39,12 +39,13 @@ description: "Story tips, feedback, or something else."
     err.hidden = true;
     btn.disabled = true;
     btn.textContent = 'Sending...';
-    fetch('https://formsubmit.co/ajax/fortheshift@proton.me', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: topic,
-        _captcha: 'false',
+        access_key: 'a15cf033-6ff6-4c01-a758-5a51d6659fc8',
+        from_name: '4TheShift website',
+        subject: topic,
         'Reply contact': reply,
         'Message': msg
       })
