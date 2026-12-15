@@ -12,7 +12,7 @@ Every contribution goes straight into the reporting.
     <div class="tier-name">Monthly</div>
     <div class="tier-price">You pick<span>/month</span></div>
     <p>Funds the reporting month after month. Cancel anytime.</p>
-    <a class="btn btn-solid tier-btn" href="https://ko-fi.com/4theshift">Support monthly</a>
+    <a class="btn btn-solid tier-btn" href="https://ko-fi.com/4theshift/tiers">Support monthly</a>
   </div>
   <div class="tier">
     <div class="tier-name">One-off</div>
