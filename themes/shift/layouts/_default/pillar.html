@@ -6,10 +6,10 @@
       {{ $page := . }}
       <a class="story-card" href="{{ .RelPermalink }}">
         {{ with .Params.image }}
-          <div class="story-image"><img src="{{ . | relURL }}" alt="{{ $page.Title }}"></div>
+          <div class="story-image"><img src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $page.Title }}"></div>
         {{ end }}
         <div class="story-meta">
-          {{ with .Params.categories }}{{ $cat := index . 0 }}<a class="story-cat" href="{{ printf "/%s/" (urlize $cat) | relURL }}">{{ $cat }}</a>{{ end }}
+          {{ with .Params.categories }}{{ $cat := index . 0 }}<a class="story-cat" href="{{ printf "%s/" (urlize $cat) | relURL }}">{{ $cat }}</a>{{ end }}
           <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
         </div>
         <h3 class="story-title">{{ .Title }}</h3>
