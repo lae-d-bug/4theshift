@@ -25,6 +25,10 @@ theme = 'shift'
     name = 'About'
     pageRef = 'about'
     weight = 4
+  [[menus.main]]
+    name = 'Contact'
+    pageRef = 'contact'
+    weight = 5
 
 [markup]
   [markup.goldmark]
