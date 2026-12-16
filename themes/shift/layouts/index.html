@@ -36,7 +36,7 @@
           {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
         </a>
       {{ end }}
-      {{ range $posts | after 1 }}
+      {{ range $posts | after 1 | first 2 }}
         {{ $page := . }}
         <a class="story-card" href="{{ .RelPermalink }}">
           <div class="story-meta">
@@ -53,6 +53,9 @@
     {{ else }}
       <p class="story-empty">First story drops soon. Watch this space.</p>
     {{ end }}
+  </div>
+  <div class="stories-more">
+    <a class="btn btn-solid" href="{{ relref . "articles" }}">See all articles →</a>
   </div>
 </section>
 
