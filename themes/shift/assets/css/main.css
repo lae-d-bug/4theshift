@@ -455,3 +455,13 @@ textarea.fts-input { display: block; resize: vertical; }
 .fts-error { color: var(--pink); font-weight: 700; margin-top: 14px; }
 #fts-contact .btn { margin-top: 18px; }
 .fts-done { color: var(--paper); font-weight: 700; margin-top: 14px; }
+
+/* ============ articles page ============ */
+.article-search {
+  width: 100%; max-width: 420px; padding: 14px 16px; margin: 24px 0 28px; display: block;
+  background: #141414; border: 1px solid #2a2a2a; color: var(--paper); font: inherit;
+}
+.article-search:focus { outline: none; border-color: var(--pink); }
+.article-search::placeholder { color: var(--grey); }
+
+.stories-more { margin-top: 24px; }
