@@ -15,7 +15,7 @@ theme = 'shift'
     weight = 1
   [[menus.main]]
     name = 'Articles'
-    pageRef = '/'
+    pageRef = 'articles'
     weight = 2
   [[menus.main]]
     name = 'Support'
