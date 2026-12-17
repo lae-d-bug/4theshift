@@ -36,5 +36,17 @@
     "instagram": "https://www.instagram.com/4theshift",
     "tiktok": "https://www.tiktok.com/@4theshift",
     "youtube": "https://www.youtube.com/@4theshift"
+  },
+  "frontPage": {
+    "featureSlug": "",
+    "tickerFirst": "ANTI-ESTABLISHMENT",
+    "tickerSecond": "INDEPENDENT",
+    "tickerThird": "PEOPLE POWERED",
+    "breakingSlug": "",
+    "breakingText": "",
+    "editorPickSlug": "",
+    "sponsorName": "",
+    "sponsorText": "",
+    "sponsorUrl": ""
   }
 }
