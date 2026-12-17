@@ -2,4 +2,4 @@
   {{ range site.Menus.main }}
     <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) (and (eq .Name "Articles") (eq $.Type "posts")) }} class="active" aria-current="page"{{ else if eq .Name "Support" }} class="nav-support"{{ end }}>{{ .Name }}</a>
   {{ end }}
-</nav></div></header>
+</nav><button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span></button></div></header>

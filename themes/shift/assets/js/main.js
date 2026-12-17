@@ -24,3 +24,21 @@ if(search){const p=new URLSearchParams(location.search);if(p.has('search'))searc
 document.querySelector('#copyLink')?.addEventListener('click',async()=>{const status=document.querySelector('#copyStatus');try{await navigator.clipboard.writeText(location.href);status.textContent='Link copied.'}catch{status.textContent='Copy the URL from your address bar.'}});
 const tickerButton=document.querySelector('.ticker-control'),movingBanner=document.querySelector('.moving-banner');
 tickerButton?.addEventListener('click',()=>{const paused=movingBanner.classList.toggle('paused');tickerButton.textContent=paused?'▶':'Ⅱ';tickerButton.setAttribute('aria-pressed',String(paused));tickerButton.setAttribute('aria-label',paused?'Resume moving banner':'Pause moving banner');tickerButton.title=paused?'Resume moving banner':'Pause moving banner'});
+
+// Light and dark editions share the original pink branding.
+const themeToggle=document.querySelector('#themeToggle');
+function syncThemeButton(){
+  if(!themeToggle)return;
+  const dark=document.documentElement.dataset.theme==='dark';
+  themeToggle.setAttribute('aria-pressed',String(dark));
+  themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  themeToggle.title=dark?'Switch to light mode':'Switch to dark mode';
+  themeToggle.querySelector('.theme-icon').textContent=dark?'☀':'☾';
+}
+themeToggle?.addEventListener('click',()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem('4theshift-theme',next)}catch(e){}
+  syncThemeButton();
+});
+syncThemeButton();
