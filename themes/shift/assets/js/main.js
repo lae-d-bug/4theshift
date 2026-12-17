@@ -9,9 +9,9 @@ function update(){
   if(!search)return;
   let visible=0;
   const query=search.value.trim().toLowerCase();
-  rows.forEach((row,index)=>{
+  rows.forEach(row=>{
     const homeDefault=homeLimit>0&&category==='All'&&!query;
-    const match=(!homeDefault||(index>0&&index<=homeLimit))&&(category==='All'||(row.dataset.categories||'').split('|').includes(category))&&row.textContent.toLowerCase().includes(query);
+    const match=(!homeDefault||(row.dataset.featured!=="true"&&visible<homeLimit))&&(category==='All'||(row.dataset.categories||'').split('|').includes(category))&&row.textContent.toLowerCase().includes(query);
     row.hidden=!match;if(match)visible++;
   });
   empty.hidden=visible!==0;

@@ -1,6 +1,6 @@
-{{ $page := . }}{{ $hidden := false }}{{ if reflect.IsMap . }}{{ $page = .page }}{{ $hidden = .hidden }}{{ end }}
+{{ $page := . }}{{ $hidden := false }}{{ $featured := false }}{{ if reflect.IsMap . }}{{ $page = .page }}{{ $hidden = .hidden }}{{ $featured = .featured }}{{ end }}
 {{ with $page }}
-<article {{ if $hidden }}hidden {{ end }}class="article-row" data-categories="{{ delimit (.Params.categories | default (slice)) "|" }}">
+<article {{ if $hidden }}hidden {{ end }}class="article-row"{{ if $featured }} data-featured="true"{{ end }} data-categories="{{ delimit (.Params.categories | default (slice)) "|" }}">
   <a href="{{ .RelPermalink }}">{{ partial "story-image.html" (dict "page" .) }}</a>
   <div>{{ partial "story-meta.html" . }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
   <a href="{{ .RelPermalink }}" class="read-icon" aria-label="Read {{ .Title }}">＋</a>
