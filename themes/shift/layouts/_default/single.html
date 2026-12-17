@@ -8,6 +8,6 @@
   <div class="post-body">
     {{ .Content }}
   </div>
-  {{ if .Params.show_byline }}<p class="byline">FILED BY {{ site.Params.handle }}</p>{{ end }}
+  <p class="byline"><span>FILED BY</span><span>{{ site.Params.handle }}</span></p>
 </article>
 {{ end }}
