@@ -1,18 +1,5 @@
-<header class="site-header">
-  <a class="logo" href="{{ site.BaseURL }}" aria-label="{{ site.Title }} home">
-    <img class="logo-img" src="{{ site.BaseURL }}images/logo.png" alt="{{ site.Title }}">
-  </a>
-  <input type="checkbox" id="fts-menu-toggle" class="fts-menu-toggle" aria-label="Show menu">
-  <label for="fts-menu-toggle" class="fts-menu-btn" aria-label="Menu"><span></span><span></span><span></span></label>
-  <nav class="nav">
-    {{ range site.Menus.main }}
-      <a href="{{ .URL }}">{{ .Name }}</a>
-    {{ end }}
-  </nav>
-</header>
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;</span>
-    <span>ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;ANTI-ESTABLISHMENT&nbsp;●&nbsp;INDEPENDENT&nbsp;●&nbsp;PUBLIC FUNDED&nbsp;●&nbsp;</span>
-  </div>
-</div>
+<div class="moving-banner"><div class="ticker" aria-label="Anti-establishment, independent, public funded"><div class="ticker-track" aria-hidden="true"><div class="ticker-group"><span>ANTI-ESTABLISHMENT <b>✳</b> INDEPENDENT <b>✳</b> PUBLIC FUNDED <b>✳</b></span><span>ANTI-ESTABLISHMENT <b>✳</b> INDEPENDENT <b>✳</b> PUBLIC FUNDED <b>✳</b></span><span>ANTI-ESTABLISHMENT <b>✳</b> INDEPENDENT <b>✳</b> PUBLIC FUNDED <b>✳</b></span><span>ANTI-ESTABLISHMENT <b>✳</b> INDEPENDENT <b>✳</b> PUBLIC FUNDED <b>✳</b></span></div><div class="ticker-group"><span>ANTI-ESTABLISHMENT <b>✳</b> INDEPENDENT <b>✳</b> PUBLIC FUNDED <b>✳</b></span><span>ANTI-ESTABLISHMENT <b>✳</b> INDEPENDENT <b>✳</b> PUBLIC FUNDED <b>✳</b></span><span>ANTI-ESTABLISHMENT <b>✳</b> INDEPENDENT <b>✳</b> PUBLIC FUNDED <b>✳</b></span><span>ANTI-ESTABLISHMENT <b>✳</b> INDEPENDENT <b>✳</b> PUBLIC FUNDED <b>✳</b></span></div></div></div><button class="ticker-control" aria-label="Pause moving banner" title="Pause moving banner" aria-pressed="false">Ⅱ</button></div><header class="masthead"><div class="topline wrap"><a href="{{ site.Home.RelPermalink }}" class="brand" aria-label="4TheShift home"><img src="{{ relURL "images/logo.png" }}" alt=""><span>4THE<span class="pink">SHIFT</span><small>INDEPENDENT MEDIA · EST. 2024</small></span></a><nav class="nav main-nav" aria-label="Main navigation" id="nav">
+  {{ range site.Menus.main }}
+    <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) (and (eq .Name "Articles") (eq $.Type "posts")) }} class="active" aria-current="page"{{ else if eq .Name "Support" }} class="nav-support"{{ end }}>{{ .Name }}</a>
+  {{ end }}
+</nav></div></header>

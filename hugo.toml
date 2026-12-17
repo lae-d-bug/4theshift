@@ -1,4 +1,4 @@
-baseURL = 'https://lae-d-bug.github.io/4theshift/'
+baseURL = 'https://4theshift.co.uk/'
 languageCode = 'en-gb'
 title = '4TheShift'
 theme = 'shift'
@@ -10,25 +10,21 @@ theme = 'shift'
 
 [menus]
   [[menus.main]]
-    name = 'Home'
-    pageRef = '/'
-    weight = 1
-  [[menus.main]]
     name = 'Articles'
     pageRef = 'articles'
-    weight = 2
-  [[menus.main]]
-    name = 'Support'
-    pageRef = 'support'
-    weight = 3
+    weight = 1
   [[menus.main]]
     name = 'About'
     pageRef = 'about'
-    weight = 4
+    weight = 2
   [[menus.main]]
     name = 'Contact'
     pageRef = 'contact'
-    weight = 5
+    weight = 3
+  [[menus.main]]
+    name = 'Support'
+    pageRef = 'support'
+    weight = 4
 
 [markup]
   [markup.goldmark]

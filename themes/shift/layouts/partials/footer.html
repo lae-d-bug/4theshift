@@ -1,4 +1,1 @@
-<footer class="site-footer">
-  <p class="footer-line">{{ site.Params.handle }} — {{ site.Params.slogan }}</p>
-  <p class="footer-small">Independent and public funded. © {{ now.Format "2006" }} {{ site.Title }}</p>
-</footer>
+<footer class="wrap footer"><div><a class="brand" href="{{ site.Home.RelPermalink }}"><img src="{{ relURL "images/logo.png" }}" alt=""><span>4THESHIFT<small>{{ site.Params.slogan }}</small></span></a><p>Independent and public funded. © {{ now.Year }} 4TheShift.</p></div><div><h3>THE PUBLICATION</h3><a href="{{ relURL "articles/" }}">Articles</a><a href="{{ relURL "about/" }}">About</a><a href="{{ relURL "contact/" }}">Contact</a><a href="{{ relURL "support/" }}">Support</a></div><div><h3>FOLLOW US</h3><a href="https://www.instagram.com/4theshift">Instagram</a><a href="https://www.tiktok.com/@4theshift">TikTok</a><a href="https://www.youtube.com/@4theshift">YouTube</a></div></footer>

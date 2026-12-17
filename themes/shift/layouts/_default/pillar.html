@@ -1,23 +1,6 @@
 {{ define "main" }}
-<section class="stories">
-  <h2 class="section-label">{{ .Title }}</h2>
-  <div class="story-grid">
-    {{ range where site.RegularPages ".Params.categories" "intersect" (slice .Title) }}
-      {{ $page := . }}
-      <a class="story-card" href="{{ .RelPermalink }}">
-        <div class="story-meta">
-          {{ with .Params.categories }}{{ $cat := index . 0 }}<span class="story-cat">{{ $cat }}</span>{{ end }}
-          <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
-        </div>
-        {{ with .Params.image }}
-          <div class="story-image"><img src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $page.Title }}"></div>
-        {{ end }}
-        <h3 class="story-title">{{ .Title }}</h3>
-        {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
-      </a>
-    {{ else }}
-      <p class="story-empty">Nothing filed here yet.</p>
-    {{ end }}
-  </div>
-</section>
+<main id="main"><section class="subhero wrap"><div><h1>{{ .Title }}<em>.</em></h1></div>{{ with .Description }}<p>{{ . }}</p>{{ end }}</section>
+<section class="news"><div class="wrap news-inner archive-inner"><div class="section-top"><h2>THE LATEST</h2></div>
+{{ range where site.RegularPages ".Params.categories" "intersect" (slice .Title) }}{{ partial "story-row.html" . }}{{ else }}<p class="empty">Nothing filed here yet.</p>{{ end }}
+</div></section></main>
 {{ end }}
