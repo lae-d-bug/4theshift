@@ -1,14 +1,6 @@
 {{ define "main" }}
-<section class="stories">
-  <h2 class="section-label">{{ .Title }}</h2>
-  <div class="story-grid">
-    {{ range .Pages }}
-      <a class="story-card" href="{{ .RelPermalink }}">
-        <p class="story-date">{{ .Date.Format "02/01/06" }}</p>
-        <h3 class="story-title">{{ .Title }}</h3>
-        {{ with .Description }}<p class="story-desc">{{ . }}</p>{{ end }}
-      </a>
-    {{ end }}
-  </div>
-</section>
+<main id="main"><section class="subhero wrap"><div><h1>{{ .Title }}<em>.</em></h1></div>{{ with .Description }}<p>{{ . }}</p>{{ end }}</section>
+<section class="news"><div class="wrap news-inner archive-inner"><div class="section-top"><h2>EXPLORE</h2></div>
+{{ range .Pages }}{{ if eq .Type "posts" }}{{ partial "story-row.html" . }}{{ else }}<article class="article-row"><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></div></article>{{ end }}{{ else }}<p class="empty">Nothing filed here yet.</p>{{ end }}
+</div></section></main>
 {{ end }}

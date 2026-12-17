@@ -1,0 +1,5 @@
+<article class="article-row" data-categories="{{ delimit (.Params.categories | default (slice)) "|" }}">
+  <a href="{{ .RelPermalink }}">{{ partial "story-image.html" (dict "page" .) }}</a>
+  <div>{{ partial "story-meta.html" . }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
+  <a href="{{ .RelPermalink }}" class="read-icon" aria-label="Read {{ .Title }}">＋</a>
+</article>

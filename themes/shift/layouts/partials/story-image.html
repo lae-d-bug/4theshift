@@ -1,0 +1,14 @@
+{{- $page := .page -}}
+{{- with $page.Params.image -}}
+  {{- $src := . -}}
+  {{- if not (or (hasPrefix $src "https://") (hasPrefix $src "http://")) -}}
+    {{- if hasPrefix $src "/" -}}
+      {{- $src = relURL (strings.TrimPrefix "/" $src) -}}
+    {{- else -}}
+      {{- with $page.Resources.GetMatch $src -}}{{- $src = .RelPermalink -}}{{- else -}}{{- $src = relURL $src -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  <img src="{{ $src }}" alt="{{ $page.Params.imageAlt | default $page.Title }}"{{ if $.class }} class="{{ $.class }}"{{ end }}>
+{{- else -}}
+  <div class="image-placeholder{{ with $.class }} {{ . }}{{ end }}"><img src="{{ relURL "images/logo.png" }}" alt="4TheShift"></div>
+{{- end -}}

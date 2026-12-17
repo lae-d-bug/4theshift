@@ -1,20 +1,17 @@
-<!DOCTYPE html>
-<html lang="en-gb">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.slogan }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
-  <link rel="icon" type="image/png" href="{{ site.BaseURL }}images/logo.png">
+  <script>try{if(localStorage.getItem("4theshift-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <link rel="icon" href="{{ relURL "images/logo.png" }}">
   {{ $css := resources.Get "css/main.css" | resources.Minify }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 </head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-  {{ partial "header.html" . }}
-  <main>
-    {{ block "main" . }}{{ end }}
-  </main>
-  {{ partial "footer.html" . }}
-</body>
-</html>
+<body><a class="skip" href="#main">Skip to content</a>
+{{ partial "header.html" . }}
+{{ block "main" . }}{{ end }}
+{{ partial "footer.html" . }}
+{{ $js := resources.Get "js/main.js" | resources.Minify }}
+<script src="{{ $js.RelPermalink }}"></script>
+</body></html>

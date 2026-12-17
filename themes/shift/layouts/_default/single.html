@@ -1,13 +1,18 @@
 {{ define "main" }}
-<article class="post">
-  {{ with .Params.categories }}{{ $cat := index . 0 }}<a class="post-cat" href="{{ printf "%s/" (urlize $cat) | relURL }}">{{ $cat }}</a>{{ end }}
-  {{ if and (.Date) (ne .Date.Year 1) }}<p class="story-date">{{ .Date.Format "02/01/06" }}</p>{{ end }}
-  <h1 class="post-title">{{ .Title }}</h1>
-  {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
-  {{ with .Params.image }}<img class="article-cover" src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $.Title }}">{{ end }}
-  <div class="post-body">
-    {{ .Content }}
-  </div>
-  <p class="byline"><span>FILED BY</span><span>{{ site.Params.handle }}</span></p>
-</article>
+{{ if eq .Type "posts" }}
+<main id="main" class="article-page"><div class="wrap"><article class="article-shell"><a href="{{ relURL "articles/" }}" class="text-link">Back to articles</a>{{ partial "story-meta.html" . }}<h1>{{ .Title }}</h1>{{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}<div class="article-tools"><button id="copyLink">Copy article link</button><span id="copyStatus" class="copied" aria-live="polite"></span></div>{{ partial "story-image.html" (dict "page" . "class" "article-cover") }}<div class="article-body">{{ .Content }}</div><div class="article-footer"><a class="button dark-button" href="{{ relURL "support/" }}">Support independent reporting</a><a class="text-link" href="{{ relURL "articles/" }}">More articles</a></div></article></div></main>
+{{ else if eq .File.BaseFileName "about" }}
+<main id="main"><section class="subhero wrap"><div><div class="eyebrow"><span></span> WHO WE ARE</div><h1>ABOUT <em>US.</em></h1></div><p>For the ones on the ground. Independent media, public funded, anti-establishment.</p></section>
+<section class="news"><div class="wrap about-layout"><div class="about-copy"><h2>THE WORLD NEEDS<br>TO SHIFT.</h2>{{ .Content }}</div><div class="about-art"><img src="{{ relURL "images/logo.png" }}" alt="4TheShift original logo"></div></div><div class="wrap values"><div class="section-top"><h2>WHAT WE STAND FOR</h2></div><div class="values-grid"><article><h3>Independent.</h3><p>Reporting outside the corridors of power, with space for perspectives too often overlooked.</p></article><article><h3>Public funded.</h3><p>Backed by the people who read our work. Journalism accessible to everyone, without paywalls.</p></article><article><h3>On the ground.</h3><p>Following the people living the story, from political change to protests and community action.</p></article></div></div></section>
+<section class="support"><div class="wrap support-grid"><div><span class="eyebrow">JOIN THE MOVEMENT</span><h2>SUPPORT INDEPENDENT<br>JOURNALISM.</h2><p>Help keep 4TheShift independent and open to everyone.</p></div><div class="support-actions"><a class="button dark-button" href="{{ relURL "support/" }}">Ways to support</a><a class="button outline-dark" href="{{ relURL "contact/" }}">Get in touch</a></div></div></section></main>
+{{ else if eq .File.BaseFileName "support" }}
+<main id="main"><section class="subhero wrap"><div><div class="eyebrow"><span></span> JOIN THE MOVEMENT</div><h1>SUPPORT <em>US.</em></h1></div><p>Independent. Public funded. Every contribution goes straight into the reporting.</p></section>
+<section class="news"><div class="wrap support-page"><div class="support-content">{{ .Content }}</div></div></section>
+<section class="manifesto"><div class="wrap manifesto-grid"><img src="{{ relURL "images/logo.png" }}" alt="4TheShift logo"><div><span class="eyebrow">FOR THE ONES ON THE GROUND</span><h2>IF YOU WANT THAT<br>CHANGE, <em>SUPPORT US.</em></h2><p>Read the work, share the stories and help us reach more people.</p><a href="{{ relURL "articles/" }}" class="text-link light">Read our articles <span>＋</span></a></div></div></section></main>
+{{ else if eq .File.BaseFileName "contact" }}
+<main id="main"><section class="subhero wrap"><div><div class="eyebrow"><span></span> YOUR VOICE MATTERS</div><h1>GET IN <em>TOUCH.</em></h1></div><p>{{ .Description | default "We want to hear from you." }}</p></section>
+<section class="news"><div class="wrap contact-layout"><div class="contact-main"><div class="section-top"><h2>CONTACT THE NEWSROOM</h2></div><div class="contact-form">{{ .Content }}</div></div><aside class="contact-aside"><h3>GOT A STORY?</h3><p>We want to hear from people living the story. Tell us about something happening on the ground, an issue that deserves attention or a perspective that’s being overlooked.</p><h3>OTHER WAYS TO REACH US</h3><p>Send your message through the form, or get in touch via our socials.</p><hr><h3>FOLLOW 4THESHIFT</h3><div class="social-list"><a href="https://www.instagram.com/4theshift">Instagram <span>＋</span></a><a href="https://www.tiktok.com/@4theshift">TikTok <span>＋</span></a><a href="https://www.youtube.com/@4theshift">YouTube <span>＋</span></a></div></aside></div></section></main>
+{{ else }}
+<main id="main"><section class="subhero wrap"><div><h1>{{ .Title }}<em>.</em></h1></div>{{ with .Description }}<p>{{ . }}</p>{{ end }}</section><section class="news"><div class="wrap news-inner"><div class="article-body">{{ .Content }}</div></div></section></main>
+{{ end }}
 {{ end }}

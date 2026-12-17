@@ -1,0 +1,5 @@
+<div class="meta">
+{{ with .Params.categories }}<span class="tag">{{ index . 0 }}</span>{{ end }}
+{{ if not .Date.IsZero }}<span>{{ .Date.Format "2 Jan 2006" | upper }}</span>{{ end }}
+<span>{{ .ReadingTime }} MIN READ</span>
+</div>
