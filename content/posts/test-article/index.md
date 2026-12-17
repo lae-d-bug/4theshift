@@ -3,7 +3,7 @@ title: "Test article"
 author: "4TheShift"
 date: 2026-12-17
 description: "This is a test article"
-categories: []
+categories: ["Opinion"]
 draft: false
 ---
 
