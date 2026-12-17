@@ -1,11 +1,12 @@
 ---
 title: "A £150 tax for all households should be the start of a revolution"
+author: "4theshift"
 date: 2026-12-17
-image: "/posts/a-150-tax-for-all-households-should-be-the-start-of-a-revolution/0293a48c60eb3b494387e3b43b4f05fcy29udgvudhnlyxjjagfwaswxnzy5mtc5mzg5-2-82987172-3245000908.jpg"
 description: "The new 'National Media License' is reminding the UK how little consideration the ruling powers has for us."
 categories: ["Opinion"]
+image: "/posts/a-150-tax-for-all-households-should-be-the-start-of-a-revolution/0293a48c60eb3b494387e3b43b4f05fcy29udgvudhnlyxjjagfwaswxnzy5mtc5mzg5-2-82987172-3245000908.jpg"
+draft: false
 ---
-
 
 "Cost of living crisis".
 "Inherited a black hole".
