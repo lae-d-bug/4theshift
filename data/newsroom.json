@@ -1,0 +1,38 @@
+{
+  "home": {
+    "intro": "Reporting from the streets, not the corridors of power. Independent journalism about protest, politics and the people living the story.",
+    "frontHeading": "THE FRONT PAGE",
+    "trackerHeading": "Follow what's happening in the streets.",
+    "trackerText": "Explore the live protest map and see where people are making their voices heard.",
+    "trackerUrl": "https://protesttracker.online",
+    "tipHeading": "Got a story?",
+    "tipText": "We want to hear from the people living it. Send a tip, an eyewitness account or something that deserves attention.",
+    "supportText": "Independent. Public funded. Every pound goes to reporting from the ground. No paywalls, no tiers, no gatekeeping."
+  },
+  "about": {
+    "intro": "For the ones on the ground. Independent media, public funded, anti-establishment.",
+    "independent": "Reporting outside the corridors of power, with space for perspectives too often overlooked.",
+    "funded": "Backed by the people who read our work. Journalism accessible to everyone, without paywalls.",
+    "ground": "Following the people living the story, from political change to protests and community action.",
+    "body": "4THESHIFT is an independent media outlet covering the stories that matter to those on the ground. We report current affairs through protest and politics, and we expose corruption by the richest in society.\n\nOur journalism goes to the people living the story: perspectives from all walks of life, not just the chessboard corridors of power. We watch the consensus shift and we want to know why and how. The world needs to shift. If you want that change, support us.",
+    "photo": "/images/logo.png"
+  },
+  "support": {
+    "intro": "Independent. Public funded. Every contribution goes straight into the reporting.",
+    "lead": "Every contribution goes straight into the reporting.",
+    "heading": "Pay as you feel",
+    "monthlyText": "Funds the reporting month after month. Cancel anytime.",
+    "monthlyUrl": "https://ko-fi.com/4theshift/tiers",
+    "onceText": "Backs the next story, whatever it costs to get.",
+    "onceUrl": "https://ko-fi.com/4theshift",
+    "outro": "No paywalls. No tiers. No gatekeeping. Journalism free for everyone, 4EVER."
+  },
+  "contact": {
+    "intro": "Story tips, feedback, or something else.",
+    "storyText": "We want to hear from people living the story. Tell us about something happening on the ground, an issue that deserves attention or a perspective that’s being overlooked.",
+    "otherText": "Send your message through the form, or get in touch via our socials.",
+    "instagram": "https://www.instagram.com/4theshift",
+    "tiktok": "https://www.tiktok.com/@4theshift",
+    "youtube": "https://www.youtube.com/@4theshift"
+  }
+}
