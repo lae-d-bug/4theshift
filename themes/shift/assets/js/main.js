@@ -1,6 +1,7 @@
 const filterButtons=[...document.querySelectorAll('#filters button')];
 const search=document.querySelector('#articleSearch');
 const rows=[...document.querySelectorAll('.article-row')];
+const homeLimit=Number(document.querySelector('#storyResults')?.dataset.homeLatest||0);
 const empty=document.querySelector('#empty');
 const count=document.querySelector('#resultCount');
 let category='All';
@@ -8,8 +9,9 @@ function update(){
   if(!search)return;
   let visible=0;
   const query=search.value.trim().toLowerCase();
-  rows.forEach(row=>{
-    const match=(category==='All'||(row.dataset.categories||'').split('|').includes(category))&&row.textContent.toLowerCase().includes(query);
+  rows.forEach((row,index)=>{
+    const homeDefault=homeLimit>0&&category==='All'&&!query;
+    const match=(!homeDefault||(index>0&&index<=homeLimit))&&(category==='All'||(row.dataset.categories||'').split('|').includes(category))&&row.textContent.toLowerCase().includes(query);
     row.hidden=!match;if(match)visible++;
   });
   empty.hidden=visible!==0;
