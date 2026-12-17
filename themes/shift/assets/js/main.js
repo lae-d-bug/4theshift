@@ -44,3 +44,19 @@ themeToggle?.addEventListener('click',()=>{
   syncThemeButton();
 });
 syncThemeButton();
+
+// Contact enquiry types; form service and submission handling remain unchanged.
+const contactTopic=document.querySelector('#fts-topic');
+if(contactTopic){
+  const topics=[['Work with us','work-with-us'],['Corrections & complaints','correction']];
+  const fallback=[...contactTopic.options].find(o=>o.value==='Something else');
+  for(const [label] of topics){
+    if(![...contactTopic.options].some(o=>o.value===label)){
+      const option=new Option(label,label);
+      contactTopic.add(option,fallback||null);
+    }
+  }
+  const selected=new URLSearchParams(location.search).get('topic');
+  const match=topics.find(([,key])=>key===selected);
+  if(match)contactTopic.value=match[0];
+}
