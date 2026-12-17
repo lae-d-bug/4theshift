@@ -3,7 +3,8 @@
     <button class="selected" data-category="All">All</button>
     {{ $categories := slice "Politics" "Protest" "Investigations" "Culture" "Community" "Opinion" "Current Affairs" }}
     {{ range site.Taxonomies.categories }}{{ with .Page.Title }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
-    {{ range $categories | uniq }}<button data-category="{{ . }}">{{ . }}</button>{{ end }}
+    {{ $home := .IsHome }}
+    {{ range $categories | uniq }}{{ if not (and $home (eq (lower .) "current affairs")) }}<button data-category="{{ . }}">{{ . }}</button>{{ end }}{{ end }}
   </div>
   <input id="articleSearch" type="search" aria-label="Search articles" placeholder="Search articles…">
 </div>
