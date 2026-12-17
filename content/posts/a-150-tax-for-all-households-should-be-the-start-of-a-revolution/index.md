@@ -88,3 +88,9 @@ People are contacting the BBC to say they don't use it, The London Economic repo
 On social media, people are calling for demonstrations in the streets.
 
 So, what are we waiting for? We are done waiting to be seen by those who have no intention of seeing us fully.
+
+## The need for independant media
+
+This is why independant is deeply important for these shifting times. 
+
+If you can support 4TheShift, you are supporting the shift between a forced license fee and real humans giving you real arse perspectives!
